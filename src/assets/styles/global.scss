@@ -1,0 +1,11 @@
+@use 'antd-overrides';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+#root {
+  background-color: #f0f2f5;
+}

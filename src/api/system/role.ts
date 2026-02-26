@@ -1,0 +1,15 @@
+import { get, post, put, del } from '@/utils/request'
+
+export const listRole = (query?: object) => get('/system/role/list', query)
+export const getRole = (roleId: number) => get(`/system/role/${roleId}`)
+export const addRole = (data: object) => post('/system/role', data)
+export const updateRole = (data: object) => put('/system/role', data)
+export const dataScope = (data: object) => put('/system/role/dataScope', data)
+export const changeRoleStatus = (roleId: number, status: string) => put('/system/role/changeStatus', { roleId, status })
+export const delRole = (roleId: number | string) => del(`/system/role/${roleId}`)
+export const allocatedUserList = (query: object) => get('/system/role/authUser/allocatedList', query)
+export const unallocatedUserList = (query: object) => get('/system/role/authUser/unallocatedList', query)
+export const authUserCancel = (data: object) => put('/system/role/authUser/cancel', data)
+export const authUserCancelAll = (data: object) => put('/system/role/authUser/cancelAll', undefined, { params: data })
+export const authUserSelectAll = (data: object) => put('/system/role/authUser/selectAll', undefined, { params: data })
+export const deptTreeSelect = (roleId: number) => get(`/system/role/deptTree/${roleId}`)

@@ -1,0 +1,238 @@
+/* ============================================
+   登录页 — 左右分栏布局
+   左侧：展示区（渐变背景 + 插画 + 标语）
+   右侧：表单区
+   ============================================ */
+
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- 左侧展示区 ---------- */
+
+.login-showcase {
+  position: relative;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60%;
+  overflow: hidden;
+  background: linear-gradient(
+    154deg,
+    rgba(7, 7, 9, 0.08) 30%,
+    hsl(212 100% 45% / 0.25) 48%,
+    rgba(7, 7, 9, 0.08) 64%
+  );
+  background-color: #f8fafc;
+
+  @media (min-width: 1024px) {
+    display: flex;
+  }
+}
+
+.showcase-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+
+  &--top {
+    top: -10%;
+    left: -10%;
+    width: 40%;
+    height: 40%;
+    background: #60a5fa;
+    opacity: 0.1;
+  }
+
+  &--bottom {
+    bottom: -10%;
+    right: -10%;
+    width: 50%;
+    height: 50%;
+    background: #a78bfa;
+    opacity: 0.1;
+  }
+}
+
+.showcase-brand {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &__logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  &__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+}
+
+.showcase-illustration {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 60px;
+
+  &__img {
+    width: 360px;
+    height: 260px;
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+.showcase-slogan {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 0 40px;
+
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 12px;
+    line-height: 1.4;
+  }
+
+  p {
+    font-size: 16px;
+    color: #64748b;
+    margin: 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* ---------- 右侧表单区 ---------- */
+
+.login-form-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #fff;
+  min-width: 0;
+
+  @media (min-width: 1024px) {
+    padding: 40px 60px;
+  }
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+
+  &__header {
+    margin-bottom: 32px;
+
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      span {
+        font-size: 28px;
+      }
+    }
+
+    p {
+      font-size: 14px;
+      color: #94a3b8;
+      margin: 0;
+    }
+  }
+}
+
+/* 验证码 */
+
+.captcha-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.captcha-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 130px;
+  height: 40px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.25s;
+
+  &:hover {
+    border-color: #1677ff;
+  }
+}
+
+.captcha-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.captcha-placeholder {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* 忘记密码 */
+
+.login-forgot {
+  font-size: 14px;
+  color: #1677ff;
+  text-decoration: none;
+
+  &:hover {
+    color: #4096ff;
+  }
+}
+
+/* 登录按钮 */
+
+.login-btn {
+  height: 44px !important;
+  font-size: 16px !important;
+  border-radius: 8px !important;
+}
+
+/* 底部版权 */
+
+.login-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 48px;
+}
